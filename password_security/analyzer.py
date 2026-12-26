@@ -1,5 +1,5 @@
 import string
-
+from .entropy import calculate_entropy
 def check_length(password):
     return len(password) >= 12
 def has_uppercase(password):
@@ -43,9 +43,9 @@ def generate_report(password):
     results = analyze_password(password)
     score = calculate_score(results)
     strength = get_strength(score)
-    
+    entropy = calculate_entropy(password)
     report = {
-        "score": score, "maximum_score": 5, "strength": strength, "checks": results
+        "score": score, "maximum_score": 5, "strength": strength, "entropy_bits": entropy, "checks": results
     }
     return report
 
@@ -62,6 +62,7 @@ if __name__ == "__main__":
     print("------------------")
     print(f"Strength: {report['strength']}")
     print(f"Score: {report['score']}/5")
+    print(f"Estimated entropy: {report['entropy_bits']} bits")
 
     for check, passed in report["checks"].items():
         print(f"{check}: {'Passed' if passed else 'Failed'}")
